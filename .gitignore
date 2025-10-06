@@ -1,0 +1,19 @@
+# Dirs
+pgdata
+logs/
+tests
+other
+__pycache__
+photos/
+documents/
+design
+
+# Files
+parser_config.py
+scheduler.py
+test.ipynb
+.env
+text.txt
+api.py
+*.html
+tasks.md

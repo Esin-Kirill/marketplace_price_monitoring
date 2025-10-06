@@ -1,0 +1,66 @@
+name: ${PROJECT_NAME}
+
+services:
+  # selenium:
+  #   container_name: selenium
+  #   hostname: localhost
+  #   image: selenium/standalone-chrome:131.0
+  #   ports:
+  #     - 4444:4444
+  #     - 7900:7900
+  #   environment:
+  #     SE_NODE_OVERRIDE_MAX_SESSIONS: true
+  #     SE_NODE_MAX_SESSIONS: ${NODE_MAX_SESSIONS}
+  #     SE_VNC_PASSWORD: ${VNC_PASSWORD}
+  #   shm_size: 2gb
+  #   restart: unless-stopped
+
+  database:
+    container_name: database
+    hostname: localhost
+    image: postgres:17
+    ports:
+      - ${DB_PORT_EXPOSED}:${DB_PORT}
+    volumes:
+      - ./pgdata:/var/lib/postgresql/pgdata
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      PGDATA: /var/lib/postgresql/pgdata
+    restart: unless-stopped
+
+  bot:
+    container_name: bot
+    build: .
+    volumes:
+      - .:/project
+    depends_on:
+      - database
+    restart: unless-stopped
+
+  # scheduler:
+  #   container_name: scheduler
+  #   image: python:3.10
+  #   working_dir: /project
+  #   volumes:
+  #     - .:/project
+  #   command: /bin/sh -c 'pip install -r requirements.txt && python scheduler.py'
+  #   depends_on:
+  #     - database
+  #     - selenium
+  #   restart: unless-stopped
+
+  # api:
+  #   container_name: api
+  #   image: python:3.10
+  #   working_dir: /project
+  #   ports:
+  #     - 80:80
+  #   volumes:
+  #     - .:/project
+  #   command: /bin/sh -c 'pip install -r requirements.txt && fastapi run api.py --port 80'
+  #   depends_on:
+  #     - database
+  #     - bot
+  #   restart: unless-stopped

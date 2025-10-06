@@ -1,0 +1,11 @@
+beautifulsoup4==4.11.1
+requests==2.31.0
+selenium==4.15.2
+webdriver-manager==4.0.1
+aiogram==2.24
+SQLAlchemy==2.0.37
+schedule==1.1.0
+psycopg2==2.9.5
+asyncpg==0.30.0
+fastapi[standard]
+# grequests==0.7.0
