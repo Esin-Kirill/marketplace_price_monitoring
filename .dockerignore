@@ -12,3 +12,4 @@ venv/
 .github
 Dockerfile
 readme.md
+pgdata/
