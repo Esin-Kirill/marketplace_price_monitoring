@@ -1,31 +1,30 @@
 name: Deploy Telegram Bot
 
 on:
-  push:
-    branches: [ master ]
+  workflow_dispatch:  # Только ручной запуск
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     
     steps:
-    - name: Deploy via SSH
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Deploy to server
       uses: appleboy/ssh-action@v0.1.10
       with:
         host: ${{ secrets.SERVER_HOST }}
         username: ${{ secrets.SERVER_USER }}
         password: ${{ secrets.SERVER_PASSWORD }}
         script: |
+          echo "🚀 Starting manual deployment..."
+          echo "Triggered by: ${{ github.actor }}"
+          
           cd /opt/marketplace_price_monitoring_bot
-          
-          # Обновляем код
           git pull origin master
-          
-          # Перезапускаем сервисы
           docker-compose down
           docker-compose up -d --build
-          
-          # Очистка
           docker image prune -f
           
-          echo "🎉 Bot updated and running!"
+          echo "✅ Manual deployment completed successfully!"
