@@ -9,7 +9,7 @@ from bot_functions.balance import balance_deposit_function, balance_send_check_f
 from bot_functions.balance import balance_get_check_function, balance_withdraw_function
 from bot_functions.products import products_add_new_product_function, products_get_product_link
 from bot_functions.products import products_delete_product_function
-from bot_functions.cancel import cancel_function
+from bot_functions.cancel import cancel_function, menu_function
 
 from bot_functions.admin import admin_block_user_function, admin_support_answer_function
 from bot_functions.admin import admin_send_message_from_support_function
