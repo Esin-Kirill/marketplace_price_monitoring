@@ -1,6 +1,6 @@
 # Dirs
 pgdata
-logs/
+logs/*
 tests
 other
 __pycache__
