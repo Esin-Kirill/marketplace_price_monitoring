@@ -208,7 +208,7 @@ class DBClass:
         sql = f"""
             SELECT telegram_nickname, telegram_first_name, is_blocked 
             FROM users 
-            WHERE telegram_id = {telegram_id}"
+            WHERE telegram_id = {telegram_id}
         """
         user = await self.conn.execute(text(sql))
         telegram_nickname, telegram_first_name, is_blocked = user.fetchone()
