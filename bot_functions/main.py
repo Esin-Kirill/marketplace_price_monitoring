@@ -37,6 +37,11 @@ async def main_start_function(message: types.Message, state: FSMContext):
     keyboard = make_main_keyboard()
     await bot.send_message(chat_id=chat_id, text=text, reply_markup=keyboard, parse_mode="MarkdownV2")
 
+    # Send to admin
+    admin_chat_id = GLOBAL_ENV["ADMIN_TELEGRAM_ID"]
+    text = f"*NEW USER*\nId {message['from']['id']}\nNickname {message['from']['username']}"
+    await bot.send_message(chat_id=admin_chat_id, text=text)
+
 
 # Обрабатываем кнопку "Мои товары"
 @dp.message_handler(lambda message: message.text == BUTTONS["my_products"]["text"], state="*")
