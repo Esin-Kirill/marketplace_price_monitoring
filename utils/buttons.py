@@ -4,6 +4,7 @@ BUTTONS = {
     "my_products": {"text": "Мои товары 📚", "callback": "my_products"},
     "my_balance": {"text": "Мой баланс 💰", "callback": "my_balance"},
     "support": {"text": "Поддержка 🧑🏻‍💻", "callback": "support"},
+    "support_project": {"text": "Поддержать проект 👍🏻", "callback": "support_project"},
     "cancel": {"text": "Отмена ❌", "callback": "cancel"},
 
     # My products

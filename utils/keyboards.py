@@ -31,13 +31,15 @@ def make_main_keyboard():
     about_bot_text, about_bot_callback = get_button_text_and_callback(BUTTONS["about_bot"])
     my_products_text, my_products_callback = get_button_text_and_callback(BUTTONS["my_products"])
     my_balance_text, my_balance_callback = get_button_text_and_callback(BUTTONS["my_balance"])
+    support_project_text, support_project_callback = get_button_text_and_callback(BUTTONS["support_project"])
 
     button_support = KeyboardButton(support_text, callback_data=support_callback)
     button_about_bot = KeyboardButton(about_bot_text, callback_data=about_bot_callback)
     button_products = KeyboardButton(my_products_text, callback_data=my_products_callback)
     button_balance = KeyboardButton(my_balance_text, callback_data=my_balance_callback)
+    button_support_project = KeyboardButton(support_project_text, callback_data=support_project_callback)
 
-    kb = [[button_products, button_balance], [button_about_bot, button_support]]
+    kb = [[button_products, button_balance], [button_about_bot, button_support], [button_support_project]]
     keyboard = ReplyKeyboardMarkup(keyboard=kb, resize_keyboard=True)
     return keyboard
 

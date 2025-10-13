@@ -20,7 +20,7 @@ services:
     hostname: localhost
     image: postgres:17
     ports:
-      - ${DB_PORT_EXPOSED}:${DB_PORT}
+      - 5432:${DB_PORT}
     volumes:
       - ./pgdata:/var/lib/postgresql/pgdata
     environment:
@@ -34,7 +34,7 @@ services:
     container_name: bot
     build: .
     volumes:
-      - .:/project
+      - .:/app
     depends_on:
       - database
     restart: unless-stopped

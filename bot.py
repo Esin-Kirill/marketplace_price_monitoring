@@ -2,8 +2,8 @@ import asyncio
 from modules.init import dp, db, bot, logger
 
 from bot_functions.blocked import blocked_account_function, blocked_account_callback_function
-from bot_functions.main import main_start_function, main_my_balance_function
-from bot_functions.main import main_my_products_function, main_about_bot_function
+from bot_functions.main import main_start_function, main_my_balance_function, main_support_function
+from bot_functions.main import main_my_products_function, main_about_bot_function, main_support_project_function
 from bot_functions.support import support_get_message_for_support_function
 from bot_functions.balance import balance_deposit_function, balance_send_check_function
 from bot_functions.balance import balance_get_check_function, balance_withdraw_function
