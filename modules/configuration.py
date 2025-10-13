@@ -1,11 +1,10 @@
 from dotenv import load_dotenv
-import sys
 import os
 
 
 load_dotenv()
 GLOBAL_ENV = {}
-suffix = "_DEV" if sys.platform.startswith('win') else ""
+suffix = "_DEV" if os.getenv("ENV") != "production" else ""
 
 variables = [
     ("PROJECT_NAME", str), 
@@ -32,5 +31,5 @@ variables = [
 
 for var in variables:
     name, type_ = var
-    value = os.getenv(name + suffix) if os.getenv(name + suffix) is not None else os.getenv(name)
+    value = os.getenv(name + suffix)
     GLOBAL_ENV[name] = type_(value)

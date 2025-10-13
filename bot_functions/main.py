@@ -119,3 +119,19 @@ async def main_support_function(message: types.Message, state: FSMContext):
     keyboard = make_cancel_keyboard()
     await bot.send_message(chat_id=chat_id, text=text, reply_markup=keyboard)
     await InputData.wait_message_for_support.set()
+
+
+# Обрабатываем кнопку "Поддержать проект"
+@dp.message_handler(lambda message: message.text == BUTTONS["support_project"]["text"], state="*")
+async def main_support_project_function(message: types.Message, state: FSMContext):
+    # Rest
+    await state.reset_state()
+    
+    # Log
+    logger.info(message.text, message)
+
+    # Send
+    chat_id = message["chat"]["id"]
+    text = MESSAGES["support_project_md"].format(card_number=GLOBAL_ENV["CARD_NUMBER"])
+    keyboard = make_cancel_keyboard()
+    await bot.send_message(chat_id=chat_id, text=text, reply_markup=keyboard, parse_mode="MarkdownV2")
