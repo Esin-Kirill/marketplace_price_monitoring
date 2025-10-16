@@ -1,6 +1,5 @@
 from aiogram import types
 from aiogram.dispatcher import FSMContext
-from urllib.parse import unquote, parse_qs
 
 from modules.init import dp, db, bot, logger, GLOBAL_ENV
 from utils.buttons import BUTTONS
@@ -17,15 +16,12 @@ async def main_start_function(message: types.Message, state: FSMContext):
     await state.reset_state()
 
     # Log
-    logger.info("press /start", message=message)
+    logger.info(message.text, message=message)
 
     # Create user
-    try:
-        params = message.text.split(' ', 1)[1]
-    except:
-        params = ''
-    utm_source = parse_qs(unquote(params)).get("utm_source", [None])[0]
-    await db.create_user(message, utm_source)
+    utm_source = message.text.replace('/start', '').strip()
+    utm_source = None if utm_source == '' else utm_source
+    is_user_exists = await db.create_user(message, utm_source)
 
     # Answer
     chat_id = message["chat"]["id"]
@@ -38,9 +34,10 @@ async def main_start_function(message: types.Message, state: FSMContext):
     await bot.send_message(chat_id=chat_id, text=text, reply_markup=keyboard, parse_mode="MarkdownV2")
 
     # Send to admin
-    admin_chat_id = GLOBAL_ENV["ADMIN_TELEGRAM_ID"]
-    text = f"*NEW USER*\nId {message['from']['id']}\nNickname {message['from']['username']}"
-    await bot.send_message(chat_id=admin_chat_id, text=text)
+    if is_user_exists is False:
+        admin_chat_id = GLOBAL_ENV["ADMIN_TELEGRAM_ID"]
+        text = f"*NEW USER*\nId {message['from']['id']}\nNickname {message['from']['username']}"
+        await bot.send_message(chat_id=admin_chat_id, text=text)
 
 
 # Обрабатываем кнопку "Мои товары"
