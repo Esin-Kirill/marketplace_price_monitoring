@@ -117,6 +117,8 @@ class DBClass:
             await self.conn.commit()
             logger.info(f"DB. User {telegram_id} balance updated")
 
+        return bool(exists)
+
 
     async def get_balance(self, message: types.Message):
         # Vars
